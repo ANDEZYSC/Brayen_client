@@ -1,0 +1,32 @@
+name: Build Brayen Hub
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Build mod
+        run: ./gradlew clean build
+
+      - name: Upload JAR hasil build
+        uses: actions/upload-artifact@v4
+        with:
+          name: BrayenHub-v26.1
+          path: build/libs/*.jar
+          
